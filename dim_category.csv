@@ -1,0 +1,239 @@
+Category_id,Category
+1,Snack
+2,Recommended
+3,"North Indian Gravy"
+4,"North Indian Rice"
+5,"Manchurian & Chilly"
+6,"South Indian Dishes"
+7,"Chinese Rice"
+8,"Tandoori Breads"
+9,"Special Ice Cream"
+10,"Fresh Fruit Juice"
+11,"Flavoured Milkshakes"
+12,Noodles
+13,Kadai
+14,"North Special Dishes"
+15,Meals
+16,Soups
+17,"Ice Creams In Cup"
+18,Raitha
+19,"Salad & Papad"
+20,Beverages
+21,Sweets
+22,"Ice Cream Soda"
+23,Dosas
+24,Chaats
+25,Biryani
+26,Starter
+27,"Main Course"
+28,Egg
+29,Breads
+30,Rice
+31,Item
+32,"Non Veg Starter"
+33,"Non Veg Fried"
+34,"Tandoori Starter"
+35,"Veg Gravy"
+36,"Indian Breads"
+37,Paneer
+38,Mushroom
+39,Extra
+40,"Swadh Signature"
+41,"Breakfast Combos"
+42,Snacks
+43,Namkeen
+44,Muruku
+45,Powder
+46,"Veg Pizza"
+47,"Non Veg Pizza"
+48,"Thin n Crispy Pizzas"
+49,"Hut Cafe"
+50,Pasta
+51,"Garlic Bread"
+52,Appetizer
+53,ROLLS
+54,BURGERS
+55,"RICE BOWLZ"
+56,"SIDES AND DIPS"
+57,"DESSERTS & BEVERAGES"
+58,"Gift Hampers"
+59,"Luxe Candles"
+60,"Assorted Sweets"
+61,"Bengali Sweets"
+62,Sticks
+63,"Cookies And Biscuits"
+64,Packed
+65,Cakes
+66,"Rusk And Khari"
+67,Chocolates
+68,Doughnut
+69,"Crossiants  & Rolls"
+70,Saffron
+71,"Chocolate Sundaes"
+72,"Polar Bear Originals"
+73,"Fruity Delight"
+74,"Ice Cream Cakes"
+75,Faloodas
+76,Fundaes
+77,"Dairy-Free Sorbets"
+78,"Family  Sundaes"
+79,"Coffee Sundaes"
+80,Sandwiches
+81,"Craft Hot Chocolate"
+82,Cookies
+83,Extras
+84,"Monsoon Combos"
+85,"Newly Launched"
+86,"100 ml Ice creams"
+87,"300 Ml Ice Creams"
+88,"500 ml Ice creams"
+89,"750 ml Ice creams"
+90,"No Added Sugar range"
+91,Kulfi
+92,"No Added Sugar Kulfi"
+93,"Summer Combo Kulfi"
+94,"Monsoon Combo Kulfi"
+95,"Khushiya Double"
+96,"Stick Kulfi"
+97,"Matka Kulfi"
+98,"Slice Kulfi"
+99,Wraps
+100,Bowls
+101,Dessert
+102,Accompaniments
+103,"Mocktails & Juices"
+104,"Retail Range"
+105,"Bachelor Biryani"
+106,"Half Biryani"
+107,"Kebabs and Tikkas"
+108,"Curries And Breads"
+109,"Soft Drinks"
+110,Cornetto
+111,"Guiltfree By Eatfit!"
+112,Pastas
+113,"Pasta Lunch Box"
+114,"Half & Half Pizza"
+115,"Party Combos"
+116,"Crazy Deals"
+117,"Royal 4in1 Pizza"
+118,"Special Biryani"
+119,"Chicken Starters"
+120,"Mutton Starters"
+121,Combo
+122,"Pot Rice"
+123,Drinks
+124,"Chocolate Ice Creams"
+125,"Fruit Ice Creams"
+126,"Ice Cream Rocks"
+127,"Ice Cream Snacks"
+128,"Ice Cream Sticks"
+129,"Prepack Sundae"
+130,"Family Prepacks"
+131,"Freshly Scooped Tubs"
+132,"Gifting And Sharing"
+133,"Value Scoops"
+134,"Flash Sale"
+135,"Everyday Classics"
+136,"2 Bowls @ 99 each"
+137,"Biryani Bowls"
+138,"Mini Rice Bowls @100"
+139,"Veg Paratha Bowls"
+140,"Veg Starters"
+141,"Thanda & Meetha"
+142,"Shravan Specials"
+143,"Group Sharing Combos"
+144,"Burgers & Wraps"
+145,"Fries & Sides"
+146,"Gourmet Cakes"
+147,"Signature Bowls"
+148,"Mini Bowls"
+149,"Classic Bowls"
+150,Starters
+151,"Value Combos"
+152,"Upwas Special Bowls"
+153,"PIZZA MANIA"
+154,"Dominos Classics"
+155,"Big Big Pizza"
+156,"Chicken Feast"
+157,"Chicken Burst"
+158,"GARLIC BREADS & MORE"
+159,"5 Course Pizza Feast"
+160,"Loaded Pizza"
+161,"Cheese Volcano"
+162,"Party Combo"
+163,"Value Meals"
+164,"Flavours of India"
+165,"Pizza & More"
+166,"Midnight Feast"
+167,"Comfort Thalis"
+168,"Breads & Rice"
+169,"Sides & Drinks"
+170,"Noodles & Fried Rice"
+171,"Veg Starters & Dry"
+172,"Noodles & Eggs"
+173,"Chicken Appetizers"
+174,"Indian Bread"
+175,"Rumali Roti Lunchbox"
+176,"Rice Lunchbox"
+177,"Mini Lunchbox"
+178,"Executive Lunchbox"
+179,"Kulcha Lunchbox"
+180,"Paratha Lunchbox"
+181,"Upwas Specials"
+182,"Chapati Lunchbox"
+183,"Biryani Lunchbox"
+184,"North Indian Curries"
+185,"Breakfast Box"
+186,"Loaded Nachos"
+187,"Cheese Burst Pizza"
+188,"Mango Range"
+189,Dips
+190,"Lite And Wholesome"
+191,"Bagara Pulav Meals"
+192,"Andhra Bowls"
+193,"Ghee Rice Bowls"
+194,"Pongal Bowl Festival"
+195,"Chimichurri Burgers"
+196,"5Pcs Combos at 199"
+197,"2Pcs Combos at 99"
+198,"Cheeseblast Burgers"
+199,"Snacks Bucket at 199"
+200,"Beverages & Desserts"
+201,"Waffle Cakes"
+202,Waffles
+203,"IPL special Combos"
+204,"Waffle Sundae"
+205,"The BWC Store"
+206,"Mini Pancakes"
+207,"Pizza Wraps"
+208,Shawarmas
+209,"Breakfast Specials"
+210,"3 Layer Rice Bowl"
+211,"Shravan Special"
+212,"Healthy Khichdis"
+213,"Healthy Bowls"
+214,"Special Combos"
+215,"Cheesecake Slices"
+216,"Dessert Jars"
+217,Pastries
+218,"Ice Creams"
+219,"Indian Desserts"
+220,"Veg Specials"
+221,"Haleem Specials"
+222,"Starters & Kebabs"
+223,Jar
+224,Slices
+225,Brownies
+226,"Homely Rice Meals"
+227,"Dal & Sabzi"
+228,"Roti & Rice"
+229,"Paratha Corner"
+230,"Crunchy Value Sides"
+231,"South Indian Bowls"
+232,"Mini Signature Rice "
+233,"Rice Meals"
+234,"Ala Carte"
+235,"Combo Meal"
+236,Cupcakes
+237,Croissants
+238,"Tea Cakes"

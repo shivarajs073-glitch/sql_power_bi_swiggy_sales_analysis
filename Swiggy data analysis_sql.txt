@@ -1,0 +1,313 @@
+create database swiggy;
+
+use swiggy;
+
+create table swiggy_analysis (
+State varchar(50),
+city varchar(50),
+order_date date,
+Restaurant_Name varchar (50),
+Location varchar (20),
+Category varchar (20),
+Dish_name varchar (50),
+Price float,
+rating int,
+rating_count int
+);
+
+select * from swiggy_analysis;
+
+
+-- data validation and cleaning
+
+-- count of rows
+
+select count(*) from swiggy_analysis;
+
+select count(*) as No_rows from swiggy_analysis;
+
+-- checking null values with where candition 
+
+select * from swiggy_analysis
+where state is null
+or city is null
+or order_date is null
+or restaurant_name is null
+or location is null
+or category is null
+or dish_name is null
+or price is null
+or rating is null
+or rating_count is null;
+
+-- checking null values with case when statement
+
+select 
+	sum(CASE WHEN STATE IS NULL THEN 1 ELSE 0 END) AS NULL_STATE,
+    sum(CASE WHEN CITY IS NULL THEN 1 ELSE 0 END) AS NULL_CITY,
+    sum(CASE WHEN ORDER_DATE IS NULL THEN 1 ELSE 0 END) AS NULL_DATES,
+    sum(CASE WHEN RESTAURANT_NAME IS NULL THEN 1 ELSE 0 END) AS NULL_RESTAURANT,
+    sum(CASE WHEN LOCATION IS NULL THEN 1 ELSE 0 END) AS NULL_LOCATION,
+    sum(CASE WHEN CATEGORY IS NULL THEN 1 ELSE 0 END) AS NULL_CATEGORY,
+    sum(CASE WHEN DISH_NAME IS NULL THEN 1 ELSE 0 END) AS NULL_DISH,
+    sum(CASE WHEN PRICE IS NULL THEN 1 ELSE 0 END) AS NULL_PRICE,
+    sum(CASE WHEN RATING IS NULL THEN 1 ELSE 0 END) AS NULL_RATING,
+    sum(CASE WHEN RATING_COUNT IS NULL THEN 1 ELSE 0 END) AS NULL_RATING_COUNT
+FROM swiggy_analysis;
+
+    -- checking empty string
+
+select * from swiggy_analysis
+where state = ''
+or city = ''
+or restaurant_name = ''
+or location = ''
+or category = ''
+or dish_name = '';
+
+-- checking identical/duplicates rows
+
+select * from swiggy_analysis;
+
+select distinct state from swiggy_analysis
+order by state;
+
+select distinct city from swiggy_analysis
+order by city;
+
+
+select distinct restaurant_name from swiggy_analysis
+order by restaurant_name;
+
+update swiggy_analysis
+set restaurant_name = 'Lunchbox Meals and Thalis'
+where restaurant_name = 'lunchbox  Meals and Thalis';
+
+select distinct location from swiggy_analysis
+order by location;
+
+update swiggy_analysis
+set location = 'Kanakapura Road'
+where location = 'Kanakapura';
+
+update swiggy_analysis
+set location = 'Maruti layout'
+where location = 'maruti layout';
+
+update swiggy_analysis
+set location = 'Rajarajeshwari Nagar'
+where location = 'Rr Nagar';
+
+update swiggy_analysis
+set location = 'Gunjur'
+where location = 'varthur gunjur';
+
+update swiggy_analysis
+set location = 'Vijayanagar'
+where location = 'Vijaynagar';
+
+select distinct Category from swiggy_analysis
+order by Category;
+
+update swiggy_analysis
+set category = 'Breads'
+where category = 'Bread';
+
+update swiggy_analysis
+set category = 'Cakes'
+where category = 'Cake';
+
+update swiggy_analysis
+set category = 'Dessert'
+where category = 'Desserts ';
+
+update swiggy_analysis
+set category = 'Extras'
+where category = 'Extra ';
+
+update swiggy_analysis
+set category = 'Hut Cafe'
+where category = 'Hut CafÌ©';
+
+select distinct dish_name from swiggy_analysis
+order by dish_name;
+
+-- checking identical/duplicates rows with agregator group by and having
+
+select 
+state, city, order_date, restaurant_name, location, category, dish_name, price, rating, rating_count,
+count(*) as Dup_count
+from swiggy_analysis
+group by state, city, order_date, restaurant_name, location, category, dish_name, price, rating, rating_count
+having count(*) >1;
+
+-- deleting the duplicate rows
+
+WITH CTE  AS (
+SELECT *, ROW_NUMBER() OVER(
+	PARTITION BY state, city, order_date, restaurant_name, location, category, dish_name, price, rating, rating_count
+    ORDER BY (SELECT NULL)
+) AS RN
+FROM swiggy_analysis
+)
+DELETE FROM CTE WHERE RN > 1    
+
+-- creating schemas
+
+create table dim_date (
+Date_id INT Auto_increment primary key,
+Full_date DATE,
+Month_num int,
+Month_name varchar (20),
+Quarter int,
+Day int,
+Week int
+);
+
+SELECT * FROM dim_date;
+
+CREATE TABLE Dim_location (
+Loction_id INT auto_increment PRIMARY KEY,
+State varchar(20),
+City varchar(20),
+Location varchar(150)
+);
+
+select * FROM Dim_location;
+
+CREATE TABLE dim_restaurant (
+Restaurant_id INT auto_increment PRIMARY KEY,
+Restaurant_name varchar(200)
+);
+	
+SELECT * FROM dim_restaurant;
+
+CREATE TABLE dim_category (
+Category_id INT auto_increment primary KEY,
+Category varchar(200)
+);
+
+SELECT * FROM dim_category;
+
+CREATE TABLE dim_dish (
+Dish_id INT auto_increment primary KEY,
+Dish varchar(200)
+);
+
+SELECT * FROM dim_dish;
+
+CREATE TABLE fact_data (
+Order_id INT auto_increment primary key,
+
+Date_id INT,
+Price float,
+Rating int,
+Rating_count int,
+
+Loction_id int,
+Restaurant_id int,
+Category_id int,
+Dish_id int,
+
+foreign key (Date_id) references dim_date(Date_id),
+foreign key (Loction_id) references dim_location(Loction_id),
+foreign key (Restaurant_id) references dim_restaurant(Restaurant_id),
+foreign key (Category_id) references dim_Category(Category_id),
+foreign key (Dish_id) references dim_Dish(Dish_id)
+);
+
+SELECT * FROM fact_data;
+
+alter table dim_date
+add column Year int;
+
+SELECT * FROM dim_date;
+select * from swiggy_analysis;
+
+insert into dim_date (Full_date, Month_num, Month_name, Quarter, Day, Week, Year)
+select distinct
+order_date,
+month (order_date),
+monthname(order_date),
+quarter(order_date),
+day(order_date),
+week(order_date),
+year(order_date)
+from swiggy_analysis
+where order_date is not null;
+
+SELECT * FROM dim_date;
+
+insert into dim_location (State, City, Location)
+select distinct
+State,
+City,
+Location
+from swiggy_analysis;
+
+SELECT * FROM dim_location;
+SELECT * FROM swiggy_analysis;
+
+insert into Dim_restaurant (Restaurant_name)
+select distinct
+Restaurant_name
+from Swiggy_analysis;
+
+SELECT * FROM Dim_restaurant;
+
+insert into dim_category (Category)
+select distinct
+Category
+from swiggy_analysis;
+
+SELECT * FROM dim_category;
+
+insert into dim_dish (Dish)
+select distinct
+dish_name
+from swiggy_analysis;
+
+SELECT * FROM dim_dish;
+
+SELECT * FROM fact_data;
+
+select * from swiggy_analysis;
+
+insert into fact_data (
+Date_id, Price, Rating, Rating_count, Loction_id, Restaurant_id, Category_id, Dish_id
+)
+select
+dd.date_id,
+s.price,
+s.rating,
+s.rating_count,
+
+dl.loction_id,
+dr.restaurant_id,
+dc.category_id,
+ds.dish_id
+from swiggy_analysis s
+
+join dim_date dd
+on dd.Full_date = s.Order_date
+
+join dim_location dl
+on dl.state = s.state
+and dl.city = s.city
+and dl.location = s.location
+
+join Dim_restaurant dr
+on dr.Restaurant_name = s.Restaurant_name
+
+join dim_category dc
+on dc.category = s.category
+
+join dim_dish ds
+on ds.dish = s.Dish_name;
+
+select * from dim_dish;
+select * from dim_category;
+select * from fact_data;
+select * from dim_location;
+select * from dim_restaurant;
+select * from dim_date;
